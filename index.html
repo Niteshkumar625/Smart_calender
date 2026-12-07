@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Calendar</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body>
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loadingScreen">
+
+    <div class="loading-content">
+
+        <div class="loading-logo">
+            <i class="fa-solid fa-calendar-days"></i>
+        </div>
+
+        <h1>Smart Calendar</h1>
+
+        <div class="loader"></div>
+
+        <p>Loading...</p>
+
+    </div>
+
+</div>
+<!-- ============== END LOADING SCREEN ============== -->
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            <span>Smart Calendar</span>
+
+        </div>
+
+
+        <nav>
+
+            <button class="menu-item active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </button>
+
+            <button class="menu-item">
+                <i class="fa-solid fa-calendar"></i>
+                Calendar
+            </button>
+
+            <button class="menu-item">
+                <i class="fa-solid fa-pen"></i>
+                Events
+            </button>
+
+            <button class="menu-item">
+                <i class="fa-solid fa-check"></i>
+                Tasks
+            </button>
+
+            <button class="menu-item">
+                <i class="fa-solid fa-bell"></i>
+                Reminders
+            </button>
+
+            <button class="menu-item">
+                <i class="fa-solid fa-tags"></i>
+                Categories
+            </button>
+
+            <button class="menu-item">
+                <a href="../Smart_calender_project/analytics/analytics.html">
+                <i class="fa-solid fa-chart-line"></i>
+               <span>   Analytics</span>
+                </a>
+              
+            </button>
+
+       
+
+<!-- 
+        <div class="bottom-menu">
+
+            <button class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </button> -->
+<!-- 
+            <button class="menu-item">
+                <a href="../Smart_calender_project/profile/profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span> Profile</span>
+                 </a>
+               
+               
+            </button> -->
+
+            <!-- <button class="menu-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button> -->
+
+        </div>
+ </nav>
+    </aside>
+
+ 
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= NAVBAR ================= -->
+
+        <header class="top-navbar">
+
+            <button
+                class="menu-button"
+                id="menuButton">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search events...">
+
+            </div>
+
+
+            <div class="top-right">
+
+                <button
+                    class="icon-button"
+                    id="notificationButton">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+
+                <button
+                    class="icon-button"
+                    id="themeButton">
+
+                    <i class="fa-regular fa-moon"></i>
+
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="profile-image">
+                        <a href="../Smart_calender_project/profile/profile.html">
+                       <img src="../peresonal-portfolio_project3/image/Gemini_Generated_Image_m8ifbfm8ifbfm8if.png" alt=" Nitesh">
+
+                    </div>
+
+                    <span>Nitesh kumar</span>
+</a>
+                </div>
+
+            </div>
+
+        </header>
+
+<!-- ================= WEATHER ================= -->
+
+<div class="weather-card" id="weatherCard">
+
+    <!-- SEARCH -->
+
+    <div class="weather-search">
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <input
+            type="text"
+            id="weatherSearchInput"
+            placeholder="Search city..."
+            autocomplete="off">
+
+        <button id="weatherSearchButton">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button
+            class="weather-location-button"
+            id="weatherLocationButton"
+            title="Use my location">
+
+            <i class="fa-solid fa-crosshairs"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- WEATHER CONTENT -->
+
+    <div class="weather-main">
+
+        <div class="weather-left">
+
+            <div class="weather-icon" id="weatherIcon">
+
+                <i class="fa-solid fa-cloud-sun"></i>
+
+            </div>
+
+            <div class="weather-info">
+
+                <h2 id="weatherTemperature">
+                    --°C
+                </h2>
+
+                <p id="weatherCondition">
+                    Search a city to see weather
+                </p>
+
+                <span id="weatherLocation">
+                    📍 No location selected
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- WEATHER DETAILS -->
+
+        <div class="weather-details">
+
+            <div class="weather-detail">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <div>
+                    <small>Humidity</small>
+
+                    <strong id="weatherHumidity">
+                        --%
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="weather-detail">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <div>
+                    <small>Wind</small>
+
+                    <strong id="weatherWind">
+                        -- km/h
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="weather-detail">
+
+                <i class="fa-solid fa-temperature-half"></i>
+
+                <div>
+                    <small>Feels Like</small>
+
+                    <strong id="weatherFeels">
+                        --°C
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REFRESH -->
+
+        <button
+            class="weather-refresh"
+            id="weatherRefresh"
+            title="Refresh Weather">
+
+            <i class="fa-solid fa-rotate"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard">
+
+
+            <!-- Welcome -->
+
+            <div class="welcome-section">
+
+                <div>
+
+                    <h1>
+                        Good Afternoon, Nitesh 👋
+                    </h1>
+
+                    <p id="currentDateText">
+                        Loading date...
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="add-event-button"
+                    id="addEventButton">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Event
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ================= STATS ================= -->
+
+            <div class="stats-container">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h2 id="totalEvents">
+                            0
+                        </h2>
+
+                        <p>
+                            Total Events
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h2 id="completedTasks">
+                            0
+                        </h2>
+
+                        <p>
+                            Tasks Completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div>
+
+                        <h2 id="totalReminders">
+                            0
+                        </h2>
+
+                        <p>
+                            Reminders
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            75%
+                        </h2>
+
+                        <p>
+                            Productivity
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= CALENDAR + EVENTS ================= -->
+
+            <div class="main-grid">
+
+
+                <!-- CALENDAR -->
+
+                <div class="calendar-card">
+
+
+                    <div class="calendar-header">
+
+                        <div>
+
+                            <h2 id="calendarTitle">
+                                September 2026
+                            </h2>
+
+                            <p>
+                                Manage your schedule
+                            </p>
+
+                        </div>
+
+
+                        <div class="calendar-buttons">
+
+                            <button
+                                id="previousMonth">
+
+                                <i class="fa-solid fa-chevron-left"></i>
+
+                            </button>
+
+
+                            <button
+                                id="todayButton">
+
+                                Today
+
+                            </button>
+
+
+                            <button
+                                id="nextMonth">
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Week -->
+
+                    <div class="calendar-week">
+
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+
+                    </div>
+
+
+                    <!-- JavaScript dates -->
+
+                    <div
+                        class="calendar-days"
+                        id="calendarDays">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TODAY EVENTS -->
+
+                <div class="events-card">
+
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>
+                                Today's Events
+                            </h2>
+
+                            <p>
+                                Your schedule
+                            </p>
+
+                        </div>
+
+                        <i class="fa-solid fa-calendar-day"></i>
+
+                    </div>
+
+
+                    <div
+                        class="event-list"
+                        id="eventList">
+
+                    </div>
+
+
+                    <button
+                        class="view-events"
+                        id="viewEventsButton">
+
+                        View All Events
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= BOTTOM ================= -->
+
+            <div class="bottom-grid">
+
+
+                <!-- TASKS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-title">
+
+                        <h2>
+                            Today's Tasks
+                        </h2>
+
+                        <button id="addTaskButton">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="task-list"
+                        id="taskList">
+
+
+                        <label class="task">
+
+                            <input
+                                type="checkbox">
+
+                            <span>
+                                Complete DBMS Assignment
+                            </span>
+
+                        </label>
+
+
+                        <label class="task">
+
+                            <input
+                                type="checkbox">
+
+                            <span>
+                                Practice JavaScript
+                            </span>
+
+                        </label>
+
+
+                        <label class="task">
+
+                            <input
+                                type="checkbox">
+
+                            <span>
+                                Work on Project
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- UPCOMING EVENTS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-title">
+
+                        <h2>
+                            Upcoming Events
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="upcomingEvents">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+<!-- ================= LIVE CLOCK ================= -->
+
+<div class="live-clock-card">
+
+    <div class="clock-left">
+
+        <div class="clock-icon">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+
+        <div>
+            <h2>Live Clock</h2>
+            <p id="clockLocation">Chandigarh, India</p>
+        </div>
+
+    </div>
+
+
+    <div class="clock-main">
+
+        <div id="liveTime">
+            00:00:00
+        </div>
+
+        <div id="livePeriod">
+            AM
+        </div>
+
+    </div>
+
+
+    <div class="clock-date">
+
+        <i class="fa-regular fa-calendar"></i>
+
+        <span id="liveDate">
+            Loading date...
+        </span>
+
+    </div>
+
+
+    <div class="timezone-box">
+
+        <i class="fa-solid fa-earth-americas"></i>
+
+        <select id="timezoneSelect">
+
+            <option value="Asia/Kolkata">
+                🇮🇳 India
+            </option>
+
+            <option value="America/New_York">
+                🇺🇸 New York
+            </option>
+
+            <option value="America/Los_Angeles">
+                🇺🇸 Los Angeles
+            </option>
+
+            <option value="Europe/London">
+                🇬🇧 London
+            </option>
+
+            <option value="Europe/Paris">
+                🇫🇷 Paris
+            </option>
+
+            <option value="Asia/Dubai">
+                🇦🇪 Dubai
+            </option>
+
+            <option value="Asia/Singapore">
+                🇸🇬 Singapore
+            </option>
+
+            <option value="Asia/Tokyo">
+                🇯🇵 Tokyo
+            </option>
+
+            <option value="Australia/Sydney">
+                🇦🇺 Sydney
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<!-- ================= END LIVE CLOCK ================= -->
+
+
+
+    <!-- ================= ADD EVENT MODAL ================= -->
+
+    <div
+        class="modal"
+        id="eventModal">
+
+
+        <div class="modal-box">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    Create New Event
+                </h2>
+
+                <button id="closeModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="eventForm">
+
+
+                <label>
+                    Event Title
+                </label>
+
+                <input
+                    type="text"
+                    id="eventTitle"
+                    placeholder="Enter event title"
+                    required>
+
+
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    id="eventDate"
+                    required>
+
+
+
+                <div class="form-row">
+
+
+                    <div>
+
+                        <label>
+                            Start Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="eventTime"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Category
+                        </label>
+
+                        <select id="eventCategory">
+
+                            <option>
+                                Study
+                            </option>
+
+                            <option>
+                                Work
+                            </option>
+
+                            <option>
+                                Personal
+                            </option>
+
+                            <option>
+                                Meeting
+                            </option>
+
+                            <option>
+                                Important
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <label>
+    Reminder
+</label>
+
+<select id="eventReminder">
+
+    <option value="0">
+        No reminder
+    </option>
+
+    <option value="0">
+        At event time
+    </option>
+
+    <option value="5">
+        5 minutes before
+    </option>
+
+    <option value="10">
+        10 minutes before
+    </option>
+
+    <option value="15">
+        15 minutes before
+    </option>
+
+    <option value="30">
+        30 minutes before
+    </option>
+
+    <option value="60">
+        1 hour before
+    </option>
+
+    <option value="1440">
+        1 day before
+    </option>
+
+</select>
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    id="eventDescription"
+                    placeholder="Enter description">
+                </textarea>
+
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        id="cancelEvent">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        type="submit">
+
+                        Save Event
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= ALL EVENTS MODAL ================= -->
+
+    <div
+        class="modal"
+        id="allEventsModal">
+
+
+        <div class="modal-box all-events-box">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    All Events
+                </h2>
+
+                <button id="closeAllEvents">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="allEventsList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+<footer class="smart-footer">
+
+    <div class="footer-glow"></div>
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-brand">
+
+            <div class="footer-brand-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <h2>Smart <span>Calendar</span></h2>
+
+            <p>
+                Organize your time, manage your events
+                and stay productive every day.
+            </p>
+
+            <div class="footer-status">
+                <span></span>
+                Your time, your schedule
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT -->
+        <div class="footer-column">
+
+            <h3>Smart Calendar</h3>
+
+            <a href="#">
+                <i class="fa-regular fa-calendar"></i>
+                Calendar
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-plus"></i>
+                Add Event
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-list-check"></i>
+                Tasks
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bell"></i>
+                Reminders
+            </a>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+        <div class="footer-column">
+
+            <h3>Support</h3>
+
+            <a href="#">
+                <i class="fa-solid fa-circle-question"></i>
+                Help Center
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-shield-halved"></i>
+                Privacy
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-file-lines"></i>
+                Terms
+            </a>
+
+        </div>
+
+
+        <!-- CONNECT -->
+        <div class="footer-column connect">
+
+            <h3>Connect With Us</h3>
+
+            <p>Follow us on social media</p>
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 <strong>Smart Calendar</strong>
+            · All Rights Reserved
+        </p>
+
+        <p>
+            Made with <span>❤</span> by
+            <strong>Nitesh Kumar</strong>
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+    
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
